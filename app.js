@@ -345,7 +345,7 @@
             const estado = await api({ accion: 'sumar', cantidad });
             pintar(estado, estado.nueva);
             lluviaDePetalos();
-            avisar(`✿ Se sumaron ${numero.format(cantidad)} recitaciones. ¡Gracias!`);
+            avisar(`✿ Se sumaron ${numero.format(cantidad)} recitaciones. ¡Cuánto mérito!`);
             return true;
         } catch (e) {
             avisar(e.message, true);
