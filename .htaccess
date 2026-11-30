@@ -1,0 +1,17 @@
+<IfModule mod_mime.c>
+    AddType application/manifest+json .webmanifest
+</IfModule>
+
+# El navegador se entera de que hay versión nueva por estos dos archivos:
+# no pueden quedar cacheados en el CDN ni en el navegador.
+<IfModule mod_headers.c>
+    <FilesMatch "^(sw\.js|manifest\.webmanifest)$">
+        Header set Cache-Control "no-cache, must-revalidate, max-age=0"
+        Header unset Expires
+    </FilesMatch>
+</IfModule>
+
+# Archivos internos que no tienen por qué pedirse desde el navegador.
+<FilesMatch "^(config|config\.local|db|clave)\.php$">
+    Require all denied
+</FilesMatch>
