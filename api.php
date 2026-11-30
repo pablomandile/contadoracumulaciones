@@ -69,7 +69,7 @@ function estado(PDO $pdo, array $config, array $app, string $dispositivo, string
     $recientes = $pdo->prepare('SELECT id, cantidad, creado,
         (dispositivo = :d) AS propia,
         (dispositivo = :d AND creado > :limite) AS deshacible
-        FROM ofrendas WHERE ciclo = :c ORDER BY id DESC LIMIT 15');
+        FROM ofrendas WHERE ciclo = :c ORDER BY id DESC LIMIT 6');
     $recientes->execute([':d' => $dispositivo, ':limite' => $limiteDeshacer, ':c' => $ciclo]);
 
     return [
