@@ -82,7 +82,8 @@ $v = (string) max(filemtime(__DIR__ . '/estilos.css'), filemtime(__DIR__ . '/app
         </blockquote>
     </header>
 
-    <section class="tarjeta tarjeta-total" aria-labelledby="titulo-total">
+    <section class="tarjeta tarjeta-total" id="tarjeta-total" aria-labelledby="titulo-total">
+        <div class="cara cara-frente">
         <h2 id="titulo-total" class="solo-lectores">Total acumulado</h2>
         <div class="anillo">
             <svg viewBox="0 0 220 220" aria-hidden="true">
@@ -110,6 +111,11 @@ $v = (string) max(filemtime(__DIR__ . '/estilos.css'), filemtime(__DIR__ . '/app
             <div class="estadistica e-mio"><dt>Tu aporte</dt><dd id="mio">—</dd><small id="mio-ayuda">Poné tu nombre para verlo</small></div>
             <?php endif ?>
         </dl>
+        </div>
+        <figure class="cara cara-dorso" hidden>
+            <blockquote><p><?= $e($config['cita']) ?></p></blockquote>
+            <figcaption><cite><?= $e($config['cita_obra']) ?></cite><span><?= $e($config['cita_autor']) ?></span></figcaption>
+        </figure>
     </section>
 
     <div class="columnas">

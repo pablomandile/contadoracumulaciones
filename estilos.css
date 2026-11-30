@@ -194,20 +194,75 @@ h1 {
 }
 
 /* ---------- Total y anillo ---------- */
+/* Las dos caras ocupan la misma celda: la tarjeta mide lo que la más alta y no salta al girar. */
 .tarjeta-total {
+    display: grid;
+    -webkit-tap-highlight-color: transparent;
+}
+.tarjeta-total > .cara { grid-area: 1 / 1; min-width: 0; }
+.tarjeta-total > .cara[hidden] { visibility: hidden; }
+.cara-frente {
     display: grid;
     gap: 26px;
     justify-items: center;
 }
 
 @media (min-width: 720px) {
-    .tarjeta-total {
+    .tarjeta-total { padding-left: 40px; padding-right: 40px; }
+    .cara-frente {
         grid-template-columns: auto 1fr;
         align-items: center;
         gap: 40px;
-        padding-left: 40px;
-        padding-right: 40px;
     }
+}
+
+/* Easter egg: el dorso con la cita. */
+.cara-dorso {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 22px;
+    margin: 0;
+    padding: 8px 4px;
+    text-align: center;
+}
+.cara-dorso::before {
+    content: "✿";
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--rosa);
+}
+.cara-dorso blockquote { margin: 0; max-width: 620px; }
+.cara-dorso p {
+    margin: 0;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(1.25rem, 4.4vw, 1.6rem);
+    line-height: 1.5;
+    color: var(--tinta);
+}
+.cara-dorso p::before { content: "«"; }
+.cara-dorso p::after { content: "»"; }
+.cara-dorso figcaption {
+    display: grid;
+    gap: 4px;
+    font-size: .9rem;
+    color: var(--tinta-suave);
+}
+.cara-dorso cite {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--lavanda-fuerte);
+}
+@media (prefers-color-scheme: dark) {
+    .cara-dorso cite { color: #c4b6f0; }
+}
+.cara-dorso figcaption span {
+    font-size: .74rem; font-weight: 700;
+    letter-spacing: .16em; text-transform: uppercase;
 }
 
 .anillo {

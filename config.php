@@ -7,6 +7,11 @@ $config = [
     'mantra'   => 'Yo y todos los seres sintientes nos refugiamos en Buda, el Dharma y la Sangha hasta que alcancemos la iluminación.',
     'dedicatoria' => 'Que por este mérito todos los seres alcancen la felicidad y sus causas, y se liberen del sufrimiento y sus causas.',
 
+    // Easter egg: se ve al tocar la tarjeta del total (no hay ningún botón que lo anuncie).
+    'cita' => 'Temeroso del samsara, he comprendido que las Tres Joyas poseen el poder completo para protegernos. La verdadera naturaleza de la práctica de refugio es, habiendo generado temor y fe, ampararnos con sinceridad en las Tres Joyas. Tú, Omnisciente Yhe Tsongkhapa, bien lo sabes.',
+    'cita_obra'  => 'El camino gozoso de buena fortuna',
+    'cita_autor' => 'Gueshe Kelsang Gyatso',
+
     // Meta de la acumulación (se muestra el anillo de progreso hacia este número).
     'meta' => 100000,
 

@@ -465,6 +465,39 @@
         });
     }
 
+    // ---------- Easter egg: la tarjeta del total se da vuelta y muestra una cita ----------
+    // Sin botón ni pista a propósito: lo descubre quien la toca.
+    const tarjetaTotal = $('#tarjeta-total');
+    const caraFrente = tarjetaTotal.querySelector('.cara-frente');
+    const caraDorso = tarjetaTotal.querySelector('.cara-dorso');
+    let girando = false;
+
+    function cambiarCara() {
+        const aDorso = caraDorso.hidden;
+        caraDorso.hidden = !aDorso;
+        caraFrente.hidden = aDorso;
+    }
+
+    tarjetaTotal.addEventListener('click', async () => {
+        if (girando) return;
+        if (String(window.getSelection?.() || '') !== '') return; // estaba seleccionando texto
+        if (movimientoReducido || typeof tarjetaTotal.animate !== 'function') { cambiarCara(); return; }
+        girando = true;
+        const ida = caraDorso.hidden ? 1 : -1;
+        try {
+            await tarjetaTotal.animate(
+                [{ transform: 'perspective(1400px) rotateY(0deg)' },
+                 { transform: `perspective(1400px) rotateY(${90 * ida}deg)` }],
+                { duration: 260, easing: 'cubic-bezier(.55, 0, .9, .45)' }).finished;
+            cambiarCara();
+            await tarjetaTotal.animate(
+                [{ transform: `perspective(1400px) rotateY(${-90 * ida}deg)` },
+                 { transform: 'perspective(1400px) rotateY(0deg)' }],
+                { duration: 380, easing: 'cubic-bezier(.2, .8, .3, 1.15)' }).finished;
+        } catch { /* animación cancelada */ }
+        girando = false;
+    });
+
     // ---------- Arranque y actualización periódica ----------
     cargar();
     setInterval(() => { if (!document.hidden) cargar(); }, 20000);
