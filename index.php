@@ -82,7 +82,7 @@ $v = (string) max(filemtime(__DIR__ . '/estilos.css'), filemtime(__DIR__ . '/app
         </blockquote>
     </header>
 
-    <section class="tarjeta tarjeta-total" id="tarjeta-total" aria-labelledby="titulo-total">
+    <section class="tarjeta tarjeta-total volteable" id="tarjeta-total" aria-labelledby="titulo-total">
         <div class="cara cara-frente">
         <h2 id="titulo-total" class="solo-lectores">Total acumulado</h2>
         <div class="anillo">
@@ -112,7 +112,7 @@ $v = (string) max(filemtime(__DIR__ . '/estilos.css'), filemtime(__DIR__ . '/app
             <?php endif ?>
         </dl>
         </div>
-        <figure class="cara cara-dorso" hidden>
+        <figure class="cara cara-dorso cita" hidden>
             <blockquote><p><?= $e($config['cita']) ?></p></blockquote>
             <figcaption><cite><?= $e($config['cita_obra']) ?></cite><span><?= $e($config['cita_autor']) ?></span></figcaption>
         </figure>
@@ -189,11 +189,19 @@ $v = (string) max(filemtime(__DIR__ . '/estilos.css'), filemtime(__DIR__ . '/app
             </div>
         </section>
 
-        <section class="tarjeta tarjeta-recientes" aria-labelledby="titulo-recientes">
-            <h2 id="titulo-recientes">Ofrendas recientes</h2>
-            <ul id="recientes" class="recientes">
-                <li class="vacio">Cargando…</li>
-            </ul>
+        <section class="tarjeta tarjeta-recientes volteable" id="tarjeta-recientes">
+            <div class="cara cara-frente">
+                <h2>Ofrendas recientes</h2>
+                <ul id="recientes" class="recientes">
+                    <li class="vacio">Cargando…</li>
+                </ul>
+            </div>
+            <div class="cara cara-dorso" hidden>
+                <h2>Acumulado por día</h2>
+                <ol id="por-dia" class="por-dia">
+                    <li class="vacio">Cargando…</li>
+                </ol>
+            </div>
         </section>
     </div>
 

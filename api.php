@@ -72,6 +72,19 @@ function estado(PDO $pdo, array $config, array $app, string $dispositivo, string
         FROM ofrendas WHERE ciclo = :c ORDER BY id DESC LIMIT 6');
     $recientes->execute([':d' => $dispositivo, ':limite' => $limiteDeshacer, ':c' => $ciclo]);
 
+    // Acumulado de los últimos 7 días (hora de Argentina), el más reciente primero.
+    // Los días sin ofrendas van igual, en cero, para que la serie no tenga huecos.
+    $desfase = (new DateTimeImmutable('now'))->getOffset();
+    $pd = $pdo->prepare("SELECT date(creado + :o, 'unixepoch') AS dia, SUM(cantidad) AS total
+        FROM ofrendas WHERE ciclo = :c AND creado >= :desde GROUP BY dia");
+    $pd->execute([':o' => $desfase, ':c' => $ciclo, ':desde' => strtotime('today -6 days')]);
+    $totalesDia = array_column($pd->fetchAll(), 'total', 'dia');
+    $porDia = [];
+    for ($i = 0; $i < 7; $i++) {
+        $fecha = date('Y-m-d', strtotime("today -$i days"));
+        $porDia[] = ['fecha' => $fecha, 'total' => (int) ($totalesDia[$fecha] ?? 0)];
+    }
+
     return [
         'total'          => $resumen['total'],
         'ofrendas'       => $resumen['ofrendas'],
@@ -88,6 +101,7 @@ function estado(PDO $pdo, array $config, array $app, string $dispositivo, string
             'propia'     => (bool) $f['propia'],
             'deshacible' => (bool) $f['deshacible'],
         ], $recientes->fetchAll()),
+        'porDia'       => $porDia,
     ];
 }
 

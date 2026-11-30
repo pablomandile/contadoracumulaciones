@@ -162,6 +162,65 @@
         idsMostrados = new Set(recientes.map((r) => r.id));
     }
 
+    const diaSemana = new Intl.DateTimeFormat('es-AR', { weekday: 'long' });
+    const diaMes = new Intl.DateTimeFormat('es-AR', { day: 'numeric', month: 'short' });
+    function pintarPorDia(porDia) {
+        const lista = $('#por-dia');
+        if (!lista || !Array.isArray(porDia)) return;
+        lista.replaceChildren();
+        const maximo = Math.max(...porDia.map((d) => d.total));
+        if (maximo === 0) {
+            const li = document.createElement('li');
+            li.className = 'vacio';
+            li.textContent = 'Todavía no hay ofrendas esta semana.';
+            lista.append(li);
+            return;
+        }
+        porDia.forEach((d, i) => {
+            // La fecha viene como texto en hora de Argentina: se arma por partes para
+            // que el huso del dispositivo no la corra un día.
+            const [a, m, dd] = d.fecha.split('-').map(Number);
+            const fecha = new Date(a, m - 1, dd);
+            const li = document.createElement('li');
+            if (!d.total) li.classList.add('cero');
+
+            const dia = document.createElement('span');
+            dia.className = 'dia';
+            const nombre = i === 0 ? 'Hoy' : i === 1 ? 'Ayer' : diaSemana.format(fecha);
+            dia.textContent = nombre.charAt(0).toUpperCase() + nombre.slice(1);
+            const sub = document.createElement('small');
+            sub.textContent = diaMes.format(fecha).replace('.', '');
+            dia.append(sub);
+
+            const barra = document.createElement('span');
+            barra.className = 'barra';
+            barra.setAttribute('aria-hidden', 'true');
+            const relleno = document.createElement('i');
+            relleno.style.setProperty('--p', String(d.total / maximo));
+            if (d.total) relleno.className = 'algo';
+            barra.append(relleno);
+
+            const cantidad = document.createElement('span');
+            cantidad.className = 'cantidad';
+            cantidad.textContent = numero.format(d.total);
+
+            li.append(dia, barra, cantidad);
+            lista.append(li);
+        });
+        const semana = porDia.reduce((s, d) => s + d.total, 0);
+        const resumen = document.createElement('li');
+        resumen.className = 'resumen';
+        const total = document.createElement('span');
+        total.append('Últimos 7 días: ');
+        const fuerte = document.createElement('strong');
+        fuerte.textContent = numero.format(semana);
+        total.append(fuerte);
+        const promedio = document.createElement('span');
+        promedio.textContent = 'Promedio: ' + numero.format(Math.round(semana / 7)) + ' por día';
+        resumen.append(total, promedio);
+        lista.append(resumen);
+    }
+
     function pintar(estado, resaltar = null) {
         // Si en Ajustes se prendió o apagó la estadística personal, la página
         // abierta quedó desactualizada: se recarga una vez para mostrar la nueva.
@@ -188,6 +247,7 @@
             : `de ${numero.format(meta)} · ${porcentaje(estado.total, meta)}%`;
 
         pintarRecientes(estado.recientes, estado.ahora, resaltar);
+        pintarPorDia(estado.porDia);
     }
 
     function pintarPersonal(personal) {
@@ -465,38 +525,42 @@
         });
     }
 
-    // ---------- Easter egg: la tarjeta del total se da vuelta y muestra una cita ----------
-    // Sin botón ni pista a propósito: lo descubre quien la toca.
-    const tarjetaTotal = $('#tarjeta-total');
-    const caraFrente = tarjetaTotal.querySelector('.cara-frente');
-    const caraDorso = tarjetaTotal.querySelector('.cara-dorso');
-    let girando = false;
+    // ---------- Tarjetas que se dan vuelta al tocarlas ----------
+    // Sin botón ni pista a propósito. La del total esconde una cita (easter egg);
+    // la de recientes, el acumulado por día.
+    function volteable(tarjeta) {
+        const frente = tarjeta.querySelector('.cara-frente');
+        const dorso = tarjeta.querySelector('.cara-dorso');
+        let girando = false;
 
-    function cambiarCara() {
-        const aDorso = caraDorso.hidden;
-        caraDorso.hidden = !aDorso;
-        caraFrente.hidden = aDorso;
+        function cambiarCara() {
+            const aDorso = dorso.hidden;
+            dorso.hidden = !aDorso;
+            frente.hidden = aDorso;
+        }
+
+        tarjeta.addEventListener('click', async (ev) => {
+            if (girando || ev.target.closest('button, a, input, select, textarea')) return; // p. ej. «Deshacer»
+            if (String(window.getSelection?.() || '') !== '') return; // estaba seleccionando texto
+            if (movimientoReducido || typeof tarjeta.animate !== 'function') { cambiarCara(); return; }
+            girando = true;
+            const ida = dorso.hidden ? 1 : -1;
+            try {
+                await tarjeta.animate(
+                    [{ transform: 'perspective(1400px) rotateY(0deg)' },
+                     { transform: `perspective(1400px) rotateY(${90 * ida}deg)` }],
+                    { duration: 260, easing: 'cubic-bezier(.55, 0, .9, .45)' }).finished;
+                cambiarCara();
+                await tarjeta.animate(
+                    [{ transform: `perspective(1400px) rotateY(${-90 * ida}deg)` },
+                     { transform: 'perspective(1400px) rotateY(0deg)' }],
+                    { duration: 380, easing: 'cubic-bezier(.2, .8, .3, 1.15)' }).finished;
+            } catch { /* animación cancelada */ }
+            girando = false;
+        });
     }
-
-    tarjetaTotal.addEventListener('click', async () => {
-        if (girando) return;
-        if (String(window.getSelection?.() || '') !== '') return; // estaba seleccionando texto
-        if (movimientoReducido || typeof tarjetaTotal.animate !== 'function') { cambiarCara(); return; }
-        girando = true;
-        const ida = caraDorso.hidden ? 1 : -1;
-        try {
-            await tarjetaTotal.animate(
-                [{ transform: 'perspective(1400px) rotateY(0deg)' },
-                 { transform: `perspective(1400px) rotateY(${90 * ida}deg)` }],
-                { duration: 260, easing: 'cubic-bezier(.55, 0, .9, .45)' }).finished;
-            cambiarCara();
-            await tarjetaTotal.animate(
-                [{ transform: `perspective(1400px) rotateY(${-90 * ida}deg)` },
-                 { transform: 'perspective(1400px) rotateY(0deg)' }],
-                { duration: 380, easing: 'cubic-bezier(.2, .8, .3, 1.15)' }).finished;
-        } catch { /* animación cancelada */ }
-        girando = false;
-    });
+    volteable($('#tarjeta-total'));
+    volteable($('#tarjeta-recientes'));
 
     // ---------- Arranque y actualización periódica ----------
     cargar();
