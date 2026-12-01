@@ -193,6 +193,63 @@ h1 {
     color: var(--tinta);
 }
 
+/* ---------- ¿Qué haremos? (colapsable) ---------- */
+.plan {
+    max-width: 680px;
+    margin: 14px auto 0;
+    border-radius: 22px;
+    background: var(--tarjeta);
+    border: 1px solid var(--borde);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    text-align: left;
+}
+.plan summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 22px;
+    cursor: pointer;
+    list-style: none;
+    border-radius: 22px;
+    font-weight: 700;
+    color: var(--lavanda-fuerte);
+    -webkit-tap-highlight-color: transparent;
+}
+.plan summary::-webkit-details-marker { display: none; }
+.plan summary::after {
+    content: "";
+    width: 8px; height: 8px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform .25s ease;
+}
+.plan[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.plan summary:focus-visible { outline: 2px solid var(--lavanda); outline-offset: 2px; }
+
+.plan ul {
+    list-style: none;
+    margin: 0;
+    padding: 0 24px 20px;
+    display: grid;
+    gap: 12px;
+}
+.plan li {
+    position: relative;
+    padding-left: 32px;
+    line-height: 1.5;
+    color: var(--tinta);
+}
+.plan li::before {
+    content: "";
+    position: absolute;
+    left: 0; top: .2em;
+    width: 22px; height: 15px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 76'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f6c6d4'/%3E%3Cstop offset='1' stop-color='%23b9a5e3'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fbd9c8'/%3E%3Cstop offset='1' stop-color='%23f0a9b8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M60 64 C40 67 20 57 9 41 C28 38 48 48 60 64Z' fill='url(%23b)' opacity='.75'/%3E%3Cpath d='M60 64 C80 67 100 57 111 41 C92 38 72 48 60 64Z' fill='url(%23b)' opacity='.75'/%3E%3Cpath d='M60 63 C43 57 33 41 35 21 C50 27 58 44 60 63Z' fill='url(%23a)' opacity='.85'/%3E%3Cpath d='M60 63 C77 57 87 41 85 21 C70 27 62 44 60 63Z' fill='url(%23a)' opacity='.85'/%3E%3Cpath d='M60 6 C73 22 73 47 60 63 C47 47 47 22 60 6Z' fill='url(%23a)'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
 /* ---------- Tarjetas que se dan vuelta ---------- */
 /* Las dos caras ocupan la misma celda: la tarjeta mide lo que la más alta y no salta al girar. */
 .volteable {

@@ -80,6 +80,15 @@ $v = (string) max(filemtime(__DIR__ . '/estilos.css'), filemtime(__DIR__ . '/app
         <blockquote class="oracion">
             <p><?= $e($config['mantra']) ?></p>
         </blockquote>
+        <details class="plan">
+            <summary>¿Qué haremos?</summary>
+            <ul>
+                <li>Haremos una ofrenda de la gran guía preliminar del refugio durante todo el 2027.</li>
+                <li>Hasta el 19/03 ofreceremos la acumulación de la oración del refugio a nuestro Guía Espiritual que hayamos acumulado entre todos.</li>
+                <li>La acumulación podés hacerla en el contexto de tu práctica formal, si tenés dudas podés conversar con tu maestro.</li>
+                <li>Si no tenés una práctica formal podés acumular la recitación de la oración del refugio.</li>
+            </ul>
+        </details>
     </header>
 
     <section class="tarjeta tarjeta-total volteable" id="tarjeta-total" aria-labelledby="titulo-total">
