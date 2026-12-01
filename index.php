@@ -87,6 +87,7 @@ $v = (string) max(filemtime(__DIR__ . '/estilos.css'), filemtime(__DIR__ . '/app
                 <li>Hasta el 19/03 ofreceremos la acumulación de la oración del refugio a nuestro Guía Espiritual que hayamos acumulado entre todos.</li>
                 <li>La acumulación podés hacerla en el contexto de tu práctica formal, si tenés dudas podés conversar con tu maestro.</li>
                 <li>Si no tenés una práctica formal podés acumular la recitación de la oración del refugio.</li>
+                <li>Se puede sumar cualquier cantidad de recitaciones, no hace falta que sea un mala completo.</li>
             </ul>
         </details>
     </header>
@@ -153,7 +154,7 @@ $v = (string) max(filemtime(__DIR__ . '/estilos.css'), filemtime(__DIR__ . '/app
             <?php else: ?>
             <p class="nota-anonima">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-                Tu aporte es anónimo: no se pide nombre ni se registra quién ofrece. Todo suma a la acumulación de la sangha.
+                Tu aporte es anónimo: no se pide nombre ni se registra quién ofrece. Se registra cada recitación individual no el mala completo. Todo suma a la acumulación de la sangha.
             </p>
             <?php endif ?>
 
